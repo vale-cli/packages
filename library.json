@@ -211,6 +211,17 @@
         ]
     },
     {
+        "name": "Markdown",
+        "description": "Markdown linters as Vale styles: the rules of markdownlint and rumdl, named as each tool names them.",
+        "homepage": "https://github.com/vale-cli/Markdown",
+        "url": "https://github.com/vale-cli/Markdown/releases/latest/download/Markdown.zip",
+        "logo": "https://github.com/vale-cli.png",
+        "tags": [
+            "style",
+            "markup"
+        ]
+    },
+    {
         "name": "Microcopy",
         "description": "UI text: sentence-case labels, specific button verbs, error messages that blame or say nothing, filler, and confirmations, with a View for i18n locale files.",
         "homepage": "https://github.com/jdkato/microcopy",
