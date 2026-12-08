@@ -111,6 +111,18 @@
         ]
     },
     {
+        "name": "Espanol",
+        "description": "Software documentation in Spanish: tú and usted mixed in one file, project glossaries (Kubernetes, MDN, OpenTelemetry), calques from English and filler phrases.",
+        "homepage": "https://github.com/juanfranbrv/vale-espanol",
+        "url": "https://github.com/juanfranbrv/vale-espanol/releases/latest/download/Espanol.zip",
+        "logo": "https://github.com/juanfranbrv.png",
+        "tags": [
+            "style",
+            "spanish",
+            "localization"
+        ]
+    },
+    {
         "name": "Fiction",
         "description": "Fiction: filter words, told emotions, stock phrases, and dialogue punctuation, with the rules of Elmore Leonard, Chuck Palahniuk, and Strunk's 1918 Elements of Style.",
         "homepage": "https://github.com/jdkato/fiction",
