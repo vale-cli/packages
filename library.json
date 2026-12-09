@@ -368,6 +368,16 @@
         ]
     },
     {
+        "name": "WriteSimply",
+        "description": "Flags wordy substitutions, empty framing, and long sentences.",
+        "homepage": "https://github.com/edmundmiller/WriteSimply",
+        "url": "https://github.com/edmundmiller/WriteSimply/releases/latest/download/WriteSimply.zip",
+        "logo": "https://github.com/edmundmiller.png",
+        "tags": [
+            "style"
+        ]
+    },
+    {
         "name": "ai-tells",
         "description": "Flags the fingerprints of AI-written prose, with rule messages that name the fix rather than only the phrase.",
         "homepage": "https://github.com/tbhb/vale-ai-tells",
