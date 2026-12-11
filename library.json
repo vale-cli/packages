@@ -56,6 +56,17 @@
         ]
     },
     {
+        "name": "AsciiDocLint",
+        "description": "Markup rules for AsciiDoc: the Asciidoctor recommended practices, and the structural checks a page in any format is held to.",
+        "homepage": "https://github.com/vale-cli/AsciiDoc",
+        "url": "https://github.com/vale-cli/AsciiDoc/releases/latest/download/AsciiDocLint.zip",
+        "logo": "https://github.com/vale-cli.png",
+        "tags": [
+            "style",
+            "markup"
+        ]
+    },
+    {
         "name": "AvoidAIWriting",
         "description": "Flags common AI-writing patterns, generated from the avoid-ai-writing detector's pattern tables, with per-rule coverage and a measured false-positive rate.",
         "homepage": "https://github.com/conorbronsdon/avoid-ai-writing/tree/main/vale",
@@ -443,6 +454,17 @@
         "tags": [
             "style",
             "prose"
+        ]
+    },
+    {
+        "name": "reStructuredText",
+        "description": "Markup rules for reStructuredText: the checks doc8 makes, the mistakes docutils warns about, and the conventions Sphinx projects keep.",
+        "homepage": "https://github.com/vale-cli/reStructuredText",
+        "url": "https://github.com/vale-cli/reStructuredText/releases/latest/download/reStructuredText.zip",
+        "logo": "https://github.com/vale-cli.png",
+        "tags": [
+            "style",
+            "markup"
         ]
     },
     {
