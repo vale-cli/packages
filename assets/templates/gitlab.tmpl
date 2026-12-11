@@ -1,18 +1,22 @@
 {{- /* GitLab Code Quality: a JSON array of issues, one per alert. The
-       fingerprint hashes the path, position, rule, and match, so an alert
-       keeps it from run to run until its text moves, and two matches on one
-       line stay two issues. */ -}}
+       fingerprint hashes the path, the rule, the match, and which repeat
+       of that match it is, and not the line: an alert keeps it when the
+       lines above it change. */ -}}
 [
 {{- $first := true -}}
 {{- range .Files -}}
 {{- $path := .Path -}}
+{{- $seen := dict -}}
 {{- range .Alerts -}}
 {{- $severity := "info" -}}
 {{- if eq .Severity "error" -}}{{- $severity = "major" -}}
 {{- else if eq .Severity "warning" -}}{{- $severity = "minor" -}}
 {{- end -}}
+{{- $key := printf "%s|%s|%s" $path .Check .Match -}}
+{{- $count := add1 (get $seen $key | default 0) -}}
+{{- $_ := set $seen $key $count -}}
 {{- if not $first }},{{ end }}
-  {{ dict "description" .Message "check_name" .Check "fingerprint" (printf "%s:%d:%d:%s:%s" $path .Line (index .Span 0) .Check .Match | sha256sum) "severity" $severity "location" (dict "path" $path "lines" (dict "begin" .Line)) | toJson }}
+  {{ dict "description" .Message "check_name" .Check "fingerprint" (printf "%s|%d" $key $count | sha256sum) "severity" $severity "location" (dict "path" $path "lines" (dict "begin" .Line)) | toJson }}
 {{- $first = false -}}
 {{- end -}}
 {{- end }}

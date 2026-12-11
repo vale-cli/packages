@@ -1,13 +1,14 @@
 {{- /* GitHub Actions annotations: one workflow command per alert, so each
        shows up on the changed line in the pull request. Suggestions become
-       notices, which GitHub shows without failing the check. */ -}}
+       notices, which GitHub shows without failing the check. A command is
+       one line, so what would end it or a property is percent-encoded. */ -}}
 {{- range .Files -}}
-{{- $path := .Path -}}
+{{- $path := .Path | replace "%" "%25" | replace "\r" "%0D" | replace "\n" "%0A" | replace ":" "%3A" | replace "," "%2C" -}}
 {{- range .Alerts -}}
 {{- $level := "notice" -}}
 {{- if eq .Severity "error" -}}{{- $level = "error" -}}
 {{- else if eq .Severity "warning" -}}{{- $level = "warning" -}}
 {{- end -}}
-::{{ $level }} file={{ $path }},line={{ .Line }},col={{ index .Span 0 }},endColumn={{ index .Span 1 }},title={{ .Check }}::{{ .Message }}
+::{{ $level }} file={{ $path }},line={{ .Line }},col={{ index .Span 0 }},endColumn={{ index .Span 1 }},title={{ .Check }}::{{ .Message | replace "%" "%25" | replace "\r" "%0D" | replace "\n" "%0A" }}
 {{ end -}}
 {{- end -}}

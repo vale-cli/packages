@@ -156,6 +156,16 @@
         ]
     },
     {
+        "name": "Formats",
+        "description": "Output formats as templates: GitHub annotations, GitLab Code Quality, JUnit, reviewdog, SARIF, JSON Lines, and a Markdown summary.",
+        "homepage": "https://github.com/vale-cli/Formats",
+        "url": "https://github.com/vale-cli/Formats/releases/latest/download/Formats.zip",
+        "logo": "https://github.com/vale-cli.png",
+        "tags": [
+            "config"
+        ]
+    },
+    {
         "name": "GlobalEnglish",
         "description": "English for translation and for readers whose first language isn't English: idioms, phrasal verbs, Latin abbreviations, ambiguous words, and an opt-in style for procedures in controlled English.",
         "homepage": "https://github.com/jdkato/global-english",
