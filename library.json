@@ -56,6 +56,17 @@
         ]
     },
     {
+        "name": "AvoidAIWriting",
+        "description": "Flags common AI-writing patterns, generated from the avoid-ai-writing detector's pattern tables, with per-rule coverage and a measured false-positive rate.",
+        "homepage": "https://github.com/conorbronsdon/avoid-ai-writing/tree/main/vale",
+        "url": "https://github.com/conorbronsdon/avoid-ai-writing/releases/latest/download/AvoidAIWriting.zip",
+        "logo": "https://github.com/conorbronsdon.png",
+        "tags": [
+            "style",
+            "ai"
+        ]
+    },
+    {
         "name": "Changelog",
         "description": "Changelogs in the Keep a Changelog format: release headings, ISO dates, the six change types, and vague entries, with an opt-in style for release-note tone.",
         "homepage": "https://github.com/jdkato/changelog",
