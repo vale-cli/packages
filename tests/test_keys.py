@@ -4,7 +4,7 @@ from . import get_library
 
 
 REQUIRED = {"name", "description", "homepage", "url"}
-OPTIONAL = {"logo", "tags"}
+OPTIONAL = {"logo", "tags", "deprecated"}
 
 
 def test_keys():
@@ -14,6 +14,20 @@ def test_keys():
         keys = set(entry.keys())
         assert REQUIRED <= keys, entry.get("name")
         assert keys <= REQUIRED | OPTIONAL, entry.get("name")
+
+
+def test_deprecated():
+    """Ensure that a deprecated package names one in the library that
+    replaces it, and that the replacement isn't deprecated too.
+    """
+    library = {e["name"]: e for e in get_library()}
+    for entry in library.values():
+        if "deprecated" not in entry:
+            continue
+        by = entry["deprecated"].get("by")
+        assert set(entry["deprecated"]) <= {"by"}, entry["name"]
+        assert by in library, f"{entry['name']}: no package named {by!r}"
+        assert "deprecated" not in library[by], f"{entry['name']}: {by} is deprecated too"
 
 
 def test_links():

@@ -50,6 +50,18 @@ Fork this repo, add an entry to [`library.json`](library.json), and open a pull 
 
 Entries are ordered by `name`, and `url` should point at a release asset whose archive contains a single directory matching `name`. Tag it `style` or `config`; further tags may be added to describe what it covers. `logo` is optional and defaults to nothing.
 
+### Deprecating a package
+
+A package that another replaces keeps its entry, so `vale sync` still installs it by name for the projects that use it, and names the one that replaces it:
+
+```json
+"deprecated": {
+    "by": "Markup"
+}
+```
+
+`by` is the name of another entry, which can't be deprecated itself. The Package Explorer lists a deprecated package under the one that replaces it.
+
 ### Shipping license files
 
 Downstream distributors—package managers repackaging these archives—need attribution documents inside the archive itself, not just in the repository. To support that, ship your license alongside the rules and declare it in the style's `meta.json`:

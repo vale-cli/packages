@@ -64,7 +64,10 @@
         "tags": [
             "style",
             "markup"
-        ]
+        ],
+        "deprecated": {
+            "by": "Markup"
+        }
     },
     {
         "name": "AvoidAIWriting",
@@ -259,6 +262,20 @@
         "description": "Markdown linters as Vale styles: the rules of markdownlint and rumdl, named as each tool names them.",
         "homepage": "https://github.com/vale-cli/Markdown",
         "url": "https://github.com/vale-cli/Markdown/releases/latest/download/Markdown.zip",
+        "logo": "https://github.com/vale-cli.png",
+        "tags": [
+            "style",
+            "markup"
+        ],
+        "deprecated": {
+            "by": "Markup"
+        }
+    },
+    {
+        "name": "Markup",
+        "description": "Markup rules for every format Vale reads: markdownlint and rumdl for Markdown, and AsciiDoc, reStructuredText, Org, Typst and LaTeX styles that share one core.",
+        "homepage": "https://github.com/vale-cli/Markup",
+        "url": "https://github.com/vale-cli/Markup/releases/latest/download/Markup.zip",
         "logo": "https://github.com/vale-cli.png",
         "tags": [
             "style",
@@ -475,7 +492,10 @@
         "tags": [
             "style",
             "markup"
-        ]
+        ],
+        "deprecated": {
+            "by": "Markup"
+        }
     },
     {
         "name": "write-good",
