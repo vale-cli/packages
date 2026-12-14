@@ -159,6 +159,17 @@
         ]
     },
     {
+        "name": "FictionSlopLint",
+        "description": "Stock phrases, cliche beats and body-language habits in fiction prose, exported from the fiction-slop-lint rules, with the rules that cannot be expressed in Vale listed in a manifest. Not an AI detector.",
+        "homepage": "https://github.com/grades2018/fiction-slop-lint/tree/main/vale",
+        "url": "https://github.com/grades2018/fiction-slop-lint/releases/latest/download/FictionSlopLint.zip",
+        "logo": "https://github.com/grades2018.png",
+        "tags": [
+            "style",
+            "creative"
+        ]
+    },
+    {
         "name": "Formats",
         "description": "Output formats as templates: GitHub annotations, GitLab Code Quality, JUnit, reviewdog, SARIF, JSON Lines, and a Markdown summary.",
         "homepage": "https://github.com/vale-cli/Formats",
