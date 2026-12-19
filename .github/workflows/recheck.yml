@@ -1,0 +1,37 @@
+name: Recheck
+
+# A pull request checks an entry when its URL changes. A package goes on
+# releasing after that, so every entry is installed and loaded again here,
+# against what its URL serves now.
+on:
+  schedule:
+    - cron: '0 7 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  recheck:
+    name: runner / recheck
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Vale
+        env:
+          VALE_VERSION: 3.32.0
+        run: |
+          curl -sL --fail -o vale.tar.gz \
+            "https://github.com/vale-cli/vale/releases/download/v${VALE_VERSION}/vale_${VALE_VERSION}_Linux_64-bit.tar.gz"
+          tar xzf vale.tar.gz vale
+          ./vale --version
+
+      - name: Install and load every package
+        run: python script/recheck.py library.json "$PWD/vale"

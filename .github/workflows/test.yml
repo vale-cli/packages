@@ -23,7 +23,7 @@ jobs:
       # skip without it.
       - name: Install Vale
         env:
-          VALE_VERSION: 3.28.1
+          VALE_VERSION: 3.32.0
         run: |
           curl -sL --fail -o vale.tar.gz \
             "https://github.com/vale-cli/vale/releases/download/v${VALE_VERSION}/vale_${VALE_VERSION}_Linux_64-bit.tar.gz"
